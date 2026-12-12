@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRACE // Dachläufer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <div id="scene"></div>
+    <div class="grain"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">T</span><span>TRACE</span><small>// DACHLÄUFER</small></div>
+      <div class="objective"><span class="live-dot"></span><span id="status">SEKTOR 01 // BEREIT</span></div>
+    </header>
+    <section class="hud">
+      <div class="stat-card"><span class="label">LEVEL</span><strong id="checkpoint">01</strong><span class="sub" id="checkpoint-name">40 LEVEL // 200 SPRÜNGE</span></div>
+      <div class="stat-card"><span class="label">DISTANZ</span><strong><span id="distance">000</span><small> M</small></strong><span class="sub" id="goal-distance">ZIEL: BERECHNE ...</span></div>
+      <div class="stat-card"><span class="label">VERSUCHE</span><strong id="attempts">01</strong><span class="sub">RESPEKT VOR DER HÖHE</span></div>
+    </section>
+    <div class="chase-meter" id="chase-meter" aria-label="Abstand zum Verfolger">
+      <div class="chase-label"><span>VERFOLGER</span><strong>ABSTAND</strong></div>
+      <div class="chase-track"><i id="chase-fill"></i></div>
+    </div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <aside class="controls">
+      <div class="control-row"><button class="run-toggle" id="run-toggle" type="button" aria-pressed="false">LAUF</button><span>LAUFMODUS EIN / AUS</span></div>
+      <div class="control-row"><kbd>A</kbd><kbd>D</kbd><span>LENKEN</span></div>
+      <div class="control-row"><kbd>ALT</kbd><span>LINKS</span></div>
+      <div class="control-row"><kbd>ALT GR</kbd><span>RECHTS</span></div>
+      <div class="control-row"><kbd>H</kbd><span>RÜCKWÄRTS LAUFEN</span></div>
+      <div class="control-row"><kbd>SPACE</kbd><span>DOPPELSPRUNG</span></div>
+      <div class="control-row"><kbd>SHIFT</kbd><span>SPRINT</span></div>
+      <div class="control-row"><kbd>R</kbd><span>RESPAWN</span></div>
+    </aside>
+    <div id="message" class="message"><span class="message-line"></span><strong>LAUF LOS</strong><small>Erreiche den ersten Kontrollpunkt</small></div>
+    <div class="speed-lines"></div>
+    <div class="footer-note">// TRAININGSLÄUFE SIND NICHT RÜCKGÄNGIG ZU MACHEN</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
