@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+:root { --ink:#071014; --paper:#eef0eb; --acid:#d8ff3e; --orange:#ff6538; --muted:#8e9996; }
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--ink); color:var(--paper); font-family:'Space Mono', monospace; }
+#game-shell, #scene { position:relative; width:100%; height:100%; }
+#scene { isolation:isolate; background:#070b12; }
+#scene::before, #scene::after { content:""; position:absolute; inset:0; pointer-events:none; }
+#scene::before { z-index:0; background:url('./assets/dubai-night.jpg') center 48% / cover no-repeat; filter:blur(22px) brightness(.48); transform:scale(1.06); }
+#scene::after { z-index:0; background:linear-gradient(180deg,rgba(4,8,18,.12) 0%,rgba(4,8,18,.04) 55%,rgba(4,8,18,.48) 100%),url('./assets/dubai-night.jpg') center 48% / auto 100% no-repeat; }
+#scene canvas { position:relative; z-index:1; display:block; width:100%; height:100%; background:transparent; }
+.grain { position:absolute; inset:0; pointer-events:none; opacity:.08; mix-blend-mode:screen; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E"); }
+.topbar { position:absolute; top:0; left:0; width:100%; padding:30px 42px; display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+.brand { display:flex; gap:12px; align-items:center; font-family:'Barlow Condensed', sans-serif; font-size:26px; font-weight:800; letter-spacing:2px; }
+.brand-mark { color:var(--ink); background:var(--acid); display:grid; place-items:center; width:34px; height:34px; font-size:24px; transform:skew(-8deg); }
+.brand small { color:var(--muted); font:10px 'Space Mono', monospace; letter-spacing:1px; margin-left:4px; }
+.objective { color:var(--acid); font-size:10px; letter-spacing:1.5px; display:flex; align-items:center; gap:9px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:var(--acid); box-shadow:0 0 12px var(--acid); }
+.hud { position:absolute; top:104px; left:42px; display:flex; gap:10px; }
+.stat-card { min-width:145px; padding:13px 16px 11px; border-left:2px solid rgba(238,240,235,.26); background:linear-gradient(90deg,rgba(7,16,20,.67),transparent); }
+.chase-meter { position:absolute; top:104px; right:42px; width:166px; padding:12px 14px; border-left:2px solid var(--orange); background:linear-gradient(90deg,rgba(7,16,20,.74),transparent); transition:border-color .2s; }
+.chase-label { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:9px; letter-spacing:1px; }
+.chase-label strong { color:var(--paper); font-size:9px; font-weight:400; }
+.chase-track { height:4px; margin-top:9px; background:rgba(238,240,235,.2); overflow:hidden; }
+.chase-track i { display:block; width:0; height:100%; background:var(--acid); transition:width .15s,background .2s; }
+.chase-meter.danger { border-color:var(--orange); }
+.chase-meter.danger .chase-track i { background:var(--orange); }
+.label, .sub { display:block; color:var(--muted); font-size:9px; letter-spacing:1px; }
+.stat-card strong { display:block; color:var(--paper); font:700 32px 'Barlow Condensed',sans-serif; line-height:1; letter-spacing:1px; margin:4px 0 6px; }
+.stat-card strong small { color:var(--acid); font:12px 'Space Mono'; }
+.crosshair { position:absolute; top:50%; left:50%; width:24px; height:24px; transform:translate(-50%,-50%); opacity:.65; pointer-events:none; }
+.crosshair i { position:absolute; background:var(--paper); display:block; }
+.crosshair i:nth-child(1), .crosshair i:nth-child(2) { width:1px; height:7px; left:11px; }.crosshair i:nth-child(1){top:0}.crosshair i:nth-child(2){bottom:0}
+.crosshair i:nth-child(3), .crosshair i:nth-child(4) { height:1px; width:7px; top:11px; }.crosshair i:nth-child(3){left:0}.crosshair i:nth-child(4){right:0}.crosshair b { position:absolute; width:3px;height:3px;background:var(--acid);left:10px;top:10px; }
+.controls { position:absolute; right:42px; bottom:37px; display:grid; gap:8px; color:var(--muted); font-size:9px; letter-spacing:1px; }
+.control-row { display:flex; align-items:center; gap:7px; justify-content:flex-end; }.control-row span { min-width:73px; text-align:right; }
+kbd { border:1px solid rgba(238,240,235,.3); color:var(--paper); padding:5px 7px; font:10px 'Space Mono'; min-width:25px; text-align:center; }
+.run-toggle { border:1px solid var(--acid); color:var(--acid); background:rgba(7,16,20,.82); padding:6px 10px; font:10px 'Space Mono'; letter-spacing:1px; cursor:pointer; min-width:64px; }
+.run-toggle[aria-pressed="true"] { background:var(--acid); color:var(--ink); }
+.run-toggle:focus-visible { outline:2px solid var(--paper); outline-offset:2px; }
+.message { position:absolute; left:42px; bottom:42px; display:flex; flex-direction:column; gap:6px; text-transform:uppercase; transition:opacity .3s, transform .3s; }.message.hidden { opacity:0; transform:translateY(10px); }.message-line { width:28px; height:3px; background:var(--orange); }.message strong { font:700 36px 'Barlow Condensed',sans-serif; letter-spacing:1px; }.message small { color:var(--muted); font-size:10px; letter-spacing:1px; }
+.footer-note { position:absolute; left:42px; top:calc(100% - 18px); transform:translateY(-100%); color:rgba(238,240,235,.42); font-size:8px; letter-spacing:1px; }
+.speed-lines { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .2s; background:linear-gradient(105deg,transparent 42%,rgba(216,255,62,.12) 42.2%,transparent 42.4%,transparent 58%,rgba(216,255,62,.1) 58.2%,transparent 58.4%); }
+.speed-lines.on { opacity:1; }
+@media (max-width:700px) { .topbar{padding:20px 18px}.hud{top:80px;left:18px;gap:4px}.stat-card{min-width:0;padding:9px 9px}.stat-card strong{font-size:25px}.stat-card .sub{font-size:7px}.chase-meter{top:177px;left:18px;right:auto;width:138px;padding:8px 10px}.controls{right:18px;bottom:20px}.message{left:18px;bottom:25px}.message strong{font-size:30px}.footer-note{display:none}.brand small{display:none}.objective{font-size:8px} }
